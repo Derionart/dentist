@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dental Clinic | Элитная стоматология</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Кнопки */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 2px solid #fff;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #667eea;
+        }
+
+        /* Шапка */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            margin-bottom: 0;
+        }
+
+        .logo h1 span {
+            color: #667eea;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li {
+            margin-left: 25px;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav ul li a:hover {
+            color: #667eea;
+        }
+
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(43, 53, 91, 0.7) 0%, rgba(118, 75, 162, 0.6) 100%), 
+                        url('https://images.unsplash.com/photo-1629909608135-ca29e0ca80f2?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* О клинике */
+        .about {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: #667eea;
+        }
+
+        /* Услуги */
+        .services {
+            padding: 100px 0;
+            background: #fcfcfc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Врачи */
+        .doctors {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .doctor-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        /* Галерея */
+        .gallery {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Контакты */
+        .contact {
+            padding: 100px 0;
+            background: #2b355b;
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #1a1a1a;
+            color: #999;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-content, .contact-content { grid-template-columns: 1fr; }
+            .hero-content h2 { font-size: 2.2rem; }
+            .main-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Premium<span>Dental</span></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">О клинике</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#doctors">Врачи</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contact" class="btn-primary" style="color:white; padding: 10px 20px;">Запись</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Искусство создания идеальной улыбки</h2>
+                <p>Сочетание высоких технологий и премиального комфорта в самом центре Москвы.</p><br>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Записаться на прием</a>
+                    <a href="#services" class="btn-secondary">Наши услуги</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Клиника, которой доверяют</h2>
+                    <p>Мы создали пространство, где лечение зубов превращается в приятный ритуал заботы о себе. Наше оборудование позволяет проводить сложнейшие операции с ювелирной точностью.</p>
+                    <div class="stats">
+                        <div class="stat-item"><h3>15+</h3><p>лет опыта</p></div>
+                        <div class="stat-item"><h3>5к+</h3><p>пациентов</p></div>
+                        <div class="stat-item"><h3>12</h3><p>наград</p></div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1000" alt="Интерьер клиники">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="doctors">
+        <div class="container">
+            <h2 class="section-title">Наши эксперты</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600" alt="Доктор" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Др. Александр Петров</h3>
+                        <p>Ведущий имплантолог</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=600" alt="Доктор" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Др. Екатерина Смирнова</h3>
+                        <p>Челюстно-лицевой хирург</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=600" alt="Доктор" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Др. Михаил Козлов</h3>
+                        <p>Эстетический стоматолог</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Контакты</h2><br>
+                    <p>📍 Москва, ул. Пречистенка, 15</p>
+                    <p>📞 +7 (495) 123-45-67</p>
+                    <p>✉️ info@premium-dental.ru</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Телефон" required>
+                        <select>
+                            <option>Имплантация</option>
+                            <option>Виниры</option>
+                            <option>Отбеливание</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Записаться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Premium Dental Clinic. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
